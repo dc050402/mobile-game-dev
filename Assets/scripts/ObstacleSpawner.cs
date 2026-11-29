@@ -86,7 +86,7 @@ public class ObstacleSpawner : MonoBehaviour
         {
             Vector2 lowPosition = new Vector2(
                 transform.position.x,
-                transform.position.y + 0.5f
+                transform.position.y + 0.8f
             );
 
             Instantiate(lowObstaclePrefab, lowPosition, Quaternion.identity);
