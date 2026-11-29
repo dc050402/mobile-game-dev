@@ -144,6 +144,12 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         isGameOver = true;
+
+        if (zenModeButton != null)
+        {
+            zenModeButton.SetActive(false);
+        }
+
         Time.timeScale = 0f;
         gameOverPanel.SetActive(true);
     }
