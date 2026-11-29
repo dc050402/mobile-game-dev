@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using System.Collections;
 
 public class PlayerController : MonoBehaviour
@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 startPosition;
     private Vector2 originalSize;
+    private bool touchStartedOnUI;
 
     void Start()
     {
@@ -28,14 +29,28 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Touch input
-        if (Touchscreen.current != null)
+    if (Touchscreen.current != null)
+    {
+        if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
         {
-            if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
-                startPosition = Touchscreen.current.primaryTouch.position.ReadValue();
+            startPosition = Touchscreen.current.primaryTouch.position.ReadValue();
 
-            if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
-                CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
+            touchStartedOnUI = EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject(
+                    Touchscreen.current.primaryTouch.touchId.ReadValue()
+                );
         }
+
+        if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
+        {
+            if (!touchStartedOnUI)
+            {
+                CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
+            }
+
+            touchStartedOnUI = false;
+        }
+    }
 
         // Mouse input for Unity Editor
         if (Mouse.current != null)
@@ -62,8 +77,21 @@ public class PlayerController : MonoBehaviour
     {
         float difference = endPosition.y - startPosition.y;
 
-        if (Mathf.Abs(difference) < 80 || !isGrounded || isSliding)
-            return;
+    if (!isGrounded || isSliding)
+        return;
+
+    if (Mathf.Abs(difference) < 80)
+    {
+        Jump();
+    }
+    else if (difference > 0)
+    {
+        Jump();
+    }
+    else
+    {
+        StartCoroutine(Slide());
+    }
 
         if (difference > 0)
             Jump();
