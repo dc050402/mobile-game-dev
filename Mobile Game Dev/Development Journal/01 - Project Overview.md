@@ -1,0 +1,7 @@
+The aim of this project was to develop an endless runner game for Android, primarily targeting players aged 18–25. The original concept focused on creating a relaxing and visually appealing experience, using a dreamlike environment and a cosy, Zen-inspired aesthetic. The gameplay was designed around automatic forward movement, allowing the player to focus on avoiding obstacles, collecting items and achieving a higher score.
+
+The game originally began as a 3D game, but during the development process I decided to transition to 2D. The main reasons behind this were to simplify the development process and make the project more achievable within the available timeframe. I wanted to prioritise creating a functional and enjoyable gameplay experience rather than spending too much time managing the additional complexity of a 3D environment.
+
+The main gameplay elements include jumping, sliding, avoiding obstacles and collecting orbs. The game uses touchscreen gestures for mobile input, while keyboard and mouse controls allow for faster testing of features within the Unity Editor. Procedural ground generation and obstacle generation are also being developed to create variation and prevent gameplay from becoming repetitive.
+
+A major priority throughout development has been establishing a reliable core gameplay loop before expanding the game's visual presentation or introducing additional features. Performance and responsiveness have also been important considerations, as the intended platform is Android and the prototype is being tested on a Samsung Galaxy A05s.
