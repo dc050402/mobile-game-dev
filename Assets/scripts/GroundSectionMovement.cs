@@ -9,7 +9,7 @@ public class GroundSectionMovement : MonoBehaviour
     {
         transform.position += Vector3.left * speed * Time.deltaTime;
 
-        if (transform.position.x < -20f)
+        if (transform.position.x < -3f)
         {
             Destroy(gameObject);
         }

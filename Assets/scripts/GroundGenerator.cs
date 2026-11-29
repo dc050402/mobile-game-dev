@@ -7,7 +7,6 @@ public class GroundGenerator : MonoBehaviour
     public float scrollSpeed = 5f;
 
     public float groundWidth = 3f;
-    public float gapWidth = 0.8f;
 
     public float smallGap = 0.6f;
     public float mediumGap = 0.8f;
