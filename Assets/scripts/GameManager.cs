@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     public int zenEnergy = 0;
     public int maxZenEnergy = 100;
+    public Image zenBarFill;
 
     public float zenModeDuration = 5f;
     public float slowMotionScale = 0.5f;
@@ -48,7 +49,22 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = slowMotionScale;
 
-        yield return new WaitForSecondsRealtime(zenModeDuration);
+        float remainingTime = zenModeDuration;
+
+        zenBarFill.fillAmount = 1f;
+
+        while (remainingTime > 0)
+        {
+            remainingTime -= Time.unscaledDeltaTime;
+
+            zenBarFill.fillAmount = Mathf.Clamp01(
+                remainingTime / zenModeDuration
+            );
+
+            yield return null;
+        }
+
+        zenBarFill.fillAmount = 0f;
 
         Time.timeScale = 1f;
         isZenModeActive = false;
@@ -101,6 +117,12 @@ public class GameManager : MonoBehaviour
         {
             energyText.text = "Zen Energy: " +
                 zenEnergy + " / " + maxZenEnergy;
+        }
+
+        if (zenBarFill != null && !isZenModeActive)
+        {
+            zenBarFill.fillAmount =
+                (float)zenEnergy / maxZenEnergy;
         }
 
         if (zenModeButton != null)
