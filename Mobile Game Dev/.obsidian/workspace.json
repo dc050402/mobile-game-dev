@@ -8,17 +8,13 @@
         "type": "tabs",
         "children": [
           {
-            "id": "7734e4726f2df34a",
+            "id": "28720a702834b71a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Welcome"
+              "title": "New tab"
             }
           }
         ]
@@ -115,7 +111,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Welcome.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -134,7 +129,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Welcome.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -177,7 +171,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Welcome.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -204,9 +197,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "e7eb79ef7ec166ac",
+  "active": "28720a702834b71a",
   "lastOpenFiles": [
+    "Development Journal/02 - Timeline of Decisions and Scope Changes.md",
+    "Welcome.md",
+    "Development Journal/01 - Project Overview.md",
     "Untitled",
-    "Welcome.md"
+    "Development Journal"
   ]
 }
