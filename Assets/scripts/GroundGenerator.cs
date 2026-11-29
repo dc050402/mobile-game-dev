@@ -4,13 +4,13 @@ using UnityEngine;
 public class GroundGenerator : MonoBehaviour
 {
     public GameObject groundPrefab;
-    public float sectionWidth = 1.5f;
     public float scrollSpeed = 5f;
 
     public float groundWidth = 3f;
     public float gapWidth = 0.8f;
 
     private float nextSpawnX = 0f;
+    private int groundSinceGap = 0;
 
     void Start()
     {
@@ -26,7 +26,10 @@ public class GroundGenerator : MonoBehaviour
 
         if (nextSpawnX < 40f)
         {
-            SpawnGround(Random.Range(0, 3) == 0);
+            bool makeGap = groundSinceGap >= 2 &&
+                           Random.Range(0, 4) == 0;
+
+            SpawnGround(makeGap);
         }
     }
 
@@ -35,6 +38,7 @@ public class GroundGenerator : MonoBehaviour
         if (makeGap)
         {
             nextSpawnX += gapWidth;
+            groundSinceGap = 0;
         }
         else
         {
@@ -44,10 +48,13 @@ public class GroundGenerator : MonoBehaviour
                 Quaternion.identity
             );
 
-            ground.transform.localScale = new Vector3(groundWidth, 1f, 1f);
+            ground.transform.localScale =
+                new Vector3(groundWidth, 1f, 1f);
+
             ground.AddComponent<GroundSectionMovement>().speed = scrollSpeed;
 
             nextSpawnX += groundWidth;
+            groundSinceGap++;
         }
     }
 }
