@@ -45,6 +45,11 @@ public class ObstacleSpawner : MonoBehaviour
             transform.position.y - 1f
         );
 
+        Vector2 middleCheck = new Vector2(
+            transform.position.x,
+            transform.position.y - 1f
+        );
+
         Vector2 rightCheck = new Vector2(
             transform.position.x + halfWidth,
             transform.position.y - 1f
@@ -54,15 +59,22 @@ public class ObstacleSpawner : MonoBehaviour
             leftCheck, Vector2.down, groundCheckDistance
         );
 
+        RaycastHit2D middleHit = Physics2D.Raycast(
+            middleCheck, Vector2.down, groundCheckDistance
+        );
+
         RaycastHit2D rightHit = Physics2D.Raycast(
             rightCheck, Vector2.down, groundCheckDistance
         );
 
         return leftHit.collider != null &&
-               rightHit.collider != null &&
-               leftHit.collider.CompareTag("Ground") &&
-               rightHit.collider.CompareTag("Ground");
+            middleHit.collider != null &&
+            rightHit.collider != null &&
+            leftHit.collider.CompareTag("Ground") &&
+            middleHit.collider.CompareTag("Ground") &&
+            rightHit.collider.CompareTag("Ground");
     }
+
 
     void SpawnObstacle()
     {
@@ -74,7 +86,7 @@ public class ObstacleSpawner : MonoBehaviour
         {
             Vector2 lowPosition = new Vector2(
                 transform.position.x,
-                transform.position.y + 0.5f
+                transform.position.y + 0.8f
             );
 
             Instantiate(lowObstaclePrefab, lowPosition, Quaternion.identity);

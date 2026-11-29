@@ -28,15 +28,12 @@ public class OrbSpawner : MonoBehaviour
 
     if (timer >= nextSpawnTime)
     {
-        if (!IsObstacleNearby())
-        {
-            SpawnOrb();
-        }
-
+        SpawnOrb();
         timer = 0f;
         SetNextSpawnTime();
     }
     }
+
 
     void SpawnOrb()
     {
@@ -47,6 +44,14 @@ public class OrbSpawner : MonoBehaviour
             randomY,
             transform.position.z
         );
+
+        Collider2D obstacle = Physics2D.OverlapCircle(
+            spawnPosition,
+            0.5f
+        );
+
+        if (obstacle != null && obstacle.CompareTag("Obstacle"))
+            return;
 
         GameObject orb = Instantiate(
             orbPrefab,
@@ -65,18 +70,10 @@ public class OrbSpawner : MonoBehaviour
         movement.speed = scrollSpeed;
     }
 
+
     void SetNextSpawnTime()
     {
         nextSpawnTime = Random.Range(minSpawnTime, maxSpawnTime);
     }
 
-    bool IsObstacleNearby()
-    {
-        Collider2D obstacle = Physics2D.OverlapCircle(
-            transform.position,
-            minDistanceFromObstacle
-        );
-
-        return obstacle != null && obstacle.CompareTag("Obstacle");
-    }
 }

@@ -230,10 +230,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundGenerator
   groundPrefab: {fileID: 7139279985381653072, guid: 352bd0d92bda963478002040417667aa, type: 3}
-  sectionWidth: 10
   scrollSpeed: 5
   groundWidth: 3
-  gapWidth: 0.8
+  smallGap: 0.6
+  mediumGap: 0.8
+  largeGap: 1
 --- !u!4 &138839870
 Transform:
   m_ObjectHideFlags: 0
@@ -2428,9 +2429,9 @@ MonoBehaviour:
   orbPrefab: {fileID: 3380196108671051701, guid: 19fcd43d8acb1d54c885a69e798aa034, type: 3}
   minSpawnTime: 2
   maxSpawnTime: 4
-  minDistanceFromObstacle: 6
-  minSpawnHeight: -2
-  maxSpawnHeight: 0
+  minDistanceFromObstacle: 20
+  minSpawnHeight: 1
+  maxSpawnHeight: -1
   scrollSpeed: 5
 --- !u!4 &1431616778
 Transform:
