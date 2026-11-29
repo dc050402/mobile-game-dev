@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -17,6 +17,9 @@ public class GameManager : MonoBehaviour
 
     public int zenEnergy = 0;
     public int maxZenEnergy = 100;
+    public float barSmoothSpeed = 3f;
+    private float targetBarFill = 0f;
+    public Image zenBarFill;
 
     public float zenModeDuration = 5f;
     public float slowMotionScale = 0.5f;
@@ -48,10 +51,26 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = slowMotionScale;
 
-        yield return new WaitForSecondsRealtime(zenModeDuration);
+        float remainingTime = zenModeDuration;
+
+        zenBarFill.fillAmount = 1f;
+
+        while (remainingTime > 0)
+        {
+            remainingTime -= Time.unscaledDeltaTime;
+
+            zenBarFill.fillAmount = Mathf.Clamp01(
+                remainingTime / zenModeDuration
+            );
+
+            yield return null;
+        }
+
+        zenBarFill.fillAmount = 0f;
 
         Time.timeScale = 1f;
         isZenModeActive = false;
+        UpdateEnergy();
     }
 
     public void ActivateZenMode()
@@ -82,6 +101,15 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver || isPaused) return;
 
+        if (zenBarFill != null && !isZenModeActive)
+        {
+            zenBarFill.fillAmount = Mathf.Lerp(
+                zenBarFill.fillAmount,
+                targetBarFill,
+                barSmoothSpeed * Time.unscaledDeltaTime
+            );
+        }
+
         score += Time.deltaTime;
         UpdateScore();
     }
@@ -97,6 +125,8 @@ public class GameManager : MonoBehaviour
 
     void UpdateEnergy()
     {
+        targetBarFill = (float)zenEnergy / maxZenEnergy;
+
         if (energyText != null)
         {
             energyText.text = "Zen Energy: " +
@@ -114,6 +144,12 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         isGameOver = true;
+
+        if (zenModeButton != null)
+        {
+            zenModeButton.SetActive(false);
+        }
+
         Time.timeScale = 0f;
         gameOverPanel.SetActive(true);
     }
