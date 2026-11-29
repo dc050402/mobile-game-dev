@@ -4,6 +4,7 @@ using UnityEngine;
 public class ObstacleSpawner : MonoBehaviour
 {
     public GameObject obstaclePrefab;
+    public GameObject lowObstaclePrefab;
 
     public float minSpawnTime = 2f;
     public float maxSpawnTime = 4f;
@@ -65,12 +66,21 @@ public class ObstacleSpawner : MonoBehaviour
 
     void SpawnObstacle()
     {
-        Instantiate(
-            obstaclePrefab,
-            transform.position,
-            Quaternion.identity
-        );
+        if (Random.value < 0.5f)
+        {
+            Instantiate(obstaclePrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Vector2 lowPosition = new Vector2(
+                transform.position.x,
+                transform.position.y + 0.5f
+            );
+
+            Instantiate(lowObstaclePrefab, lowPosition, Quaternion.identity);
+        }
     }
+
 
     void SetNextSpawnTime()
     {

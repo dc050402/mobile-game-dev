@@ -2477,6 +2477,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   obstaclePrefab: {fileID: 6312834673292892588, guid: cd5a9a4db8f1cc749bd29dc0351830bd, type: 3}
+  lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
   minSpawnTime: 2
   maxSpawnTime: 4
   groundCheckDistance: 3
