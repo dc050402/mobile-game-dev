@@ -1,38 +1,74 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
     public float jumpForce = 10f;
+    public float slideDuration = 0.8f;
+    public float slideHeight = 0.5f;
 
     private Rigidbody2D rb;
+    private BoxCollider2D box;
     private bool isGrounded = false;
+    private bool isSliding = false;
+
+    private Vector2 startPosition;
+    private Vector2 originalSize;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        box = GetComponent<BoxCollider2D>();
+
+        originalSize = box.size;
     }
 
     void Update()
     {
-        // Mobile touchscreen input
-        bool touchJump = Touchscreen.current != null &&
-                         Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
+        // Touch input
+        if (Touchscreen.current != null)
+        {
+            if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+                startPosition = Touchscreen.current.primaryTouch.position.ReadValue();
 
-        // Keyboard input for testing in Unity Editor
-        bool keyboardJump = Keyboard.current != null &&
-                            Keyboard.current.spaceKey.wasPressedThisFrame;
+            if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
+                CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
+        }
 
-        if ((touchJump || keyboardJump) && isGrounded)
+        // Mouse input for Unity Editor
+        if (Mouse.current != null)
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+                startPosition = Mouse.current.position.ReadValue();
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
+                CheckSwipe(Mouse.current.position.ReadValue());
+        }
+
+        // Keyboard jump
+        if (Keyboard.current != null &&
+            Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded && !isSliding)
         {
             Jump();
         }
 
         if (transform.position.y < -6f)
-        {
             FindFirstObjectByType<GameManager>().GameOver();
-        }
+    }
+
+    void CheckSwipe(Vector2 endPosition)
+    {
+        float difference = endPosition.y - startPosition.y;
+
+        if (Mathf.Abs(difference) < 80 || !isGrounded || isSliding)
+            return;
+
+        if (difference > 0)
+            Jump();
+        else
+            StartCoroutine(Slide());
     }
 
     void Jump()
@@ -42,17 +78,23 @@ public class PlayerController : MonoBehaviour
         isGrounded = false;
     }
 
+    IEnumerator Slide()
+    {
+        isSliding = true;
+        box.size = new Vector2(originalSize.x, slideHeight);
+
+        yield return new WaitForSeconds(slideDuration);
+
+        box.size = originalSize;
+        isSliding = false;
+    }
+
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
-        {
             isGrounded = true;
-        }
 
         if (collision.gameObject.CompareTag("Obstacle"))
-        {
             FindFirstObjectByType<GameManager>().GameOver();
-        }
     }
-
 }
