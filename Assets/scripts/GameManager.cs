@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
 
     public int zenEnergy = 0;
     public int maxZenEnergy = 100;
+    public float barSmoothSpeed = 3f;
+    private float targetBarFill = 0f;
     public Image zenBarFill;
 
     public float zenModeDuration = 5f;
@@ -68,6 +70,7 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         isZenModeActive = false;
+        UpdateEnergy();
     }
 
     public void ActivateZenMode()
@@ -98,6 +101,15 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver || isPaused) return;
 
+        if (zenBarFill != null && !isZenModeActive)
+        {
+            zenBarFill.fillAmount = Mathf.Lerp(
+                zenBarFill.fillAmount,
+                targetBarFill,
+                barSmoothSpeed * Time.unscaledDeltaTime
+            );
+        }
+
         score += Time.deltaTime;
         UpdateScore();
     }
@@ -113,16 +125,12 @@ public class GameManager : MonoBehaviour
 
     void UpdateEnergy()
     {
+        targetBarFill = (float)zenEnergy / maxZenEnergy;
+
         if (energyText != null)
         {
             energyText.text = "Zen Energy: " +
                 zenEnergy + " / " + maxZenEnergy;
-        }
-
-        if (zenBarFill != null && !isZenModeActive)
-        {
-            zenBarFill.fillAmount =
-                (float)zenEnergy / maxZenEnergy;
         }
 
         if (zenModeButton != null)
