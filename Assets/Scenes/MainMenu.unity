@@ -311,8 +311,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: QUIT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -448,8 +448,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DRIFTWAKE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -473,8 +473,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -512,7 +512,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -170.90234, y: 0, z: -144.83252, w: 0}
+  m_margin: {x: -170.90234, y: 0, z: -144.83252, w: -58.306896}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -688,8 +688,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PLAY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1218,8 +1218,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: FEEDBACK
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1785,8 +1785,8 @@ MonoBehaviour:
     barriers and collect glowing orbs as you travel through a peaceful landscape.
     Build your Zen Energy and activate Zen Mode to slow time and enjoy the journey.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1810,8 +1810,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1849,7 +1849,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -357.0955, y: 0, z: -336.49365, w: 0}
+  m_margin: {x: -387.89905, y: 0, z: -394.6781, w: -366.21997}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1922,8 +1922,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ABOUT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
-  m_sharedMaterial: {fileID: -2405193781838490978, guid: ce0183ddf0c36f6419fcf3479dbce1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2138,8 +2138,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: BACK TO MENU
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
+  m_sharedMaterial: {fileID: -5322273833118398494, guid: 979adfa524b1c6a4bbb4af2409277a03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2169,7 +2169,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 16
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
