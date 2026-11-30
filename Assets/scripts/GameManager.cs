@@ -48,27 +48,30 @@ public class GameManager : MonoBehaviour
     private System.Collections.IEnumerator ZenModeCoroutine()
     {
         isZenModeActive = true;
-
         Time.timeScale = slowMotionScale;
 
         float remainingTime = zenModeDuration;
-
         zenBarFill.fillAmount = 1f;
 
         while (remainingTime > 0)
         {
-            remainingTime -= Time.unscaledDeltaTime;
+            if (!isPaused)
+            {
+                remainingTime -= Time.unscaledDeltaTime;
 
-            zenBarFill.fillAmount = Mathf.Clamp01(
-                remainingTime / zenModeDuration
-            );
+                zenBarFill.fillAmount = Mathf.Clamp01(
+                    remainingTime / zenModeDuration
+                );
+            }
 
             yield return null;
         }
 
         zenBarFill.fillAmount = 0f;
 
-        Time.timeScale = 1f;
+        if (!isPaused)
+            Time.timeScale = 1f;
+
         isZenModeActive = false;
         UpdateEnergy();
     }
