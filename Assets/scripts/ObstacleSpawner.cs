@@ -9,6 +9,9 @@ public class ObstacleSpawner : MonoBehaviour
     public float minSpawnTime = 2f;
     public float maxSpawnTime = 4f;
 
+    public float baseSpeed = 5f;
+    public float maxSpeed = 7f;
+
     public float groundCheckDistance = 2f;
     public float safeGroundWidth = 3f;
 
@@ -78,18 +81,41 @@ public class ObstacleSpawner : MonoBehaviour
 
     void SpawnObstacle()
     {
+        GameManager gm = FindFirstObjectByType<GameManager>();
+
+        float difficultyProgress = Mathf.InverseLerp(
+            1f, gm.maxDifficulty, gm.difficulty
+        );
+
+        float currentSpeed = Mathf.Lerp(
+            baseSpeed, maxSpeed, difficultyProgress
+        );
+
+        GameObject obstacle;
+
         if (Random.value < 0.5f)
         {
-            Instantiate(obstaclePrefab, transform.position, Quaternion.identity);
+            obstacle = Instantiate(
+                obstaclePrefab, transform.position, Quaternion.identity
+            );
         }
         else
         {
             Vector2 lowPosition = new Vector2(
                 transform.position.x,
-                transform.position.y + 0.8f
+                transform.position.y + 1.2f
             );
 
-            Instantiate(lowObstaclePrefab, lowPosition, Quaternion.identity);
+            obstacle = Instantiate(
+                lowObstaclePrefab, lowPosition, Quaternion.identity
+            );
+        }
+
+        ObstacleMovement movement = obstacle.GetComponent<ObstacleMovement>();
+
+        if (movement != null)
+        {
+            movement.speed = currentSpeed;
         }
     }
 
