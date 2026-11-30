@@ -1,7 +1,8 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PlayerController : MonoBehaviour
     private BoxCollider2D box;
     private bool isGrounded = false;
     private bool isSliding = false;
+    private bool touchStartedOnUI;
 
     private Vector2 startPosition;
     private Vector2 originalSize;
@@ -27,14 +29,23 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Touch input
         if (Touchscreen.current != null)
         {
             if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+            {
                 startPosition = Touchscreen.current.primaryTouch.position.ReadValue();
+                touchStartedOnUI = IsTouchOverUI(startPosition);
+            }
 
             if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
-                CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
+            {
+                if (!touchStartedOnUI)
+                {
+                    CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
+                }
+
+                touchStartedOnUI = false;
+            }
         }
 
         // Mouse input for Unity Editor
@@ -58,17 +69,42 @@ public class PlayerController : MonoBehaviour
             FindFirstObjectByType<GameManager>().GameOver();
     }
 
+    bool IsTouchOverUI(Vector2 position)
+    {
+        if (EventSystem.current == null)
+            return false;
+
+        PointerEventData pointerData =
+            new PointerEventData(EventSystem.current);
+
+        pointerData.position = position;
+
+        List<RaycastResult> results = new List<RaycastResult>();
+
+        EventSystem.current.RaycastAll(pointerData, results);
+
+        return results.Count > 0;
+    }
+
     void CheckSwipe(Vector2 endPosition)
     {
         float difference = endPosition.y - startPosition.y;
 
-        if (Mathf.Abs(difference) < 80 || !isGrounded || isSliding)
+        if (!isGrounded || isSliding)
             return;
 
-        if (difference > 0)
+        if (Mathf.Abs(difference) < 80)
+        {
             Jump();
+        }
+        else if (difference > 0)
+        {
+            Jump();
+        }
         else
+        {
             StartCoroutine(Slide());
+        }
     }
 
     void Jump()
