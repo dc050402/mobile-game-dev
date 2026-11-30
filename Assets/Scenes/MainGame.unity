@@ -284,9 +284,9 @@ MonoBehaviour:
   groundPrefab: {fileID: 7139279985381653072, guid: 352bd0d92bda963478002040417667aa, type: 3}
   scrollSpeed: 5
   groundWidth: 1
-  smallGap: 0.8
-  mediumGap: 1
-  largeGap: 1.1
+  smallGap: 1
+  mediumGap: 1.3
+  largeGap: 1.6
 --- !u!4 &138839870
 Transform:
   m_ObjectHideFlags: 0
@@ -1085,6 +1085,7 @@ GameObject:
   m_Component:
   - component: {fileID: 477373756}
   - component: {fileID: 477373755}
+  - component: {fileID: 477373757}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1115,6 +1116,9 @@ MonoBehaviour:
   zenBarFill: {fileID: 1170254056}
   zenModeDuration: 5
   slowMotionScale: 0.5
+  difficulty: 1
+  difficultyIncrease: 0.05
+  maxDifficulty: 1.5
 --- !u!4 &477373756
 Transform:
   m_ObjectHideFlags: 0
@@ -1130,6 +1134,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &477373757
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477373754}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 02e5da77d3c90084d9eab0d02bb4cfe6, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.482
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &524300198
 GameObject:
   m_ObjectHideFlags: 0
@@ -4312,10 +4413,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   obstaclePrefab: {fileID: 6312834673292892588, guid: cd5a9a4db8f1cc749bd29dc0351830bd, type: 3}
   lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
-  minSpawnTime: 2
-  maxSpawnTime: 4
-  groundCheckDistance: 8
-  safeGroundWidth: 1.5
+  minSpawnTime: 1
+  maxSpawnTime: 5
+  baseSpeed: 5
+  maxSpeed: 7
+  groundCheckDistance: 20
+  safeGroundWidth: 1
 --- !u!4 &1454757750
 Transform:
   m_ObjectHideFlags: 0
