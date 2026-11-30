@@ -185,4 +185,16 @@ public class GameManager : MonoBehaviour
         else
             PauseGame();
     }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void QuitToPhone()
+    {
+        Time.timeScale = 1f;
+        Application.Quit();
+    }
 }
