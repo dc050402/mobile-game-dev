@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded = false;
     private bool isSliding = false;
     private bool touchStartedOnUI;
-
+    private Coroutine slideCoroutine;
     private Vector2 startPosition;
     private Vector2 originalSize;
 
@@ -83,27 +83,37 @@ public class PlayerController : MonoBehaviour
 
         EventSystem.current.RaycastAll(pointerData, results);
 
-        return results.Count > 0;
+        foreach (RaycastResult result in results)
+        {
+            if (result.gameObject.GetComponentInParent<UnityEngine.UI.Button>() != null)
+                return true;
+        }
+
+        return false;
     }
 
     void CheckSwipe(Vector2 endPosition)
     {
         float difference = endPosition.y - startPosition.y;
 
-        if (!isGrounded || isSliding)
+        if (!isGrounded)
             return;
 
-        if (Mathf.Abs(difference) < 80)
+        if (Mathf.Abs(difference) < 80 || difference > 0)
         {
+            if (isSliding)
+            {
+                StopCoroutine(slideCoroutine);
+                box.size = originalSize;
+                isSliding = false;
+                slideCoroutine = null;
+            }
+
             Jump();
         }
-        else if (difference > 0)
+        else if (!isSliding)
         {
-            Jump();
-        }
-        else
-        {
-            StartCoroutine(Slide());
+            slideCoroutine = StartCoroutine(Slide());
         }
     }
 
