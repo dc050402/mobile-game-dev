@@ -3353,6 +3353,7 @@ GameObject:
   - component: {fileID: 1474378938}
   - component: {fileID: 1474378941}
   - component: {fileID: 1474378937}
+  - component: {fileID: 1474378942}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3483,7 +3484,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.27738747, g: 0.23380208, b: 0.6981132, a: 1}
+  m_Color: {r: 0.13739336, g: 0.026477398, b: 0.3301887, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3522,6 +3523,28 @@ MonoBehaviour:
   jumpForce: 12
   slideDuration: 0.8
   slideHeight: 0.5
+--- !u!95 &1474378942
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474378936}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c58545b7a7d37474b988fb23eea419ec, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1603017576
 GameObject:
   m_ObjectHideFlags: 0
