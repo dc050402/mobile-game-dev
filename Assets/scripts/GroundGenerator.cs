@@ -6,11 +6,11 @@ public class GroundGenerator : MonoBehaviour
     public GameObject groundPrefab;
     public float scrollSpeed = 5f;
 
-    public float groundWidth = 3f;
+    public float groundWidth = 1f;
 
-    public float smallGap = 0.6f;
-    public float mediumGap = 0.8f;
-    public float largeGap = 1.0f;
+    public float smallGap = 0.3f;
+    public float mediumGap = 0.5f;
+    public float largeGap = 0.7f;
 
     private float nextSpawnX = 0f;
     private int groundSinceGap = 0;
@@ -58,8 +58,7 @@ public class GroundGenerator : MonoBehaviour
                 Quaternion.identity
             );
 
-            ground.transform.localScale =
-                new Vector3(groundWidth, 1f, 1f);
+            ground.transform.localScale = Vector3.one;
 
             ground.AddComponent<GroundSectionMovement>().speed = scrollSpeed;
 

@@ -283,7 +283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroundGenerator
   groundPrefab: {fileID: 7139279985381653072, guid: 352bd0d92bda963478002040417667aa, type: 3}
   scrollSpeed: 5
-  groundWidth: 3
+  groundWidth: 1
   smallGap: 0.6
   mediumGap: 0.8
   largeGap: 1
@@ -2485,7 +2485,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1015876886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3435,7 +3435,7 @@ MonoBehaviour:
   lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
   minSpawnTime: 2
   maxSpawnTime: 4
-  groundCheckDistance: 3
+  groundCheckDistance: 8
   safeGroundWidth: 1.5
 --- !u!4 &1454757750
 Transform:
