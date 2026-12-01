@@ -31,8 +31,8 @@ public class GroundGenerator : MonoBehaviour
 
         if (nextSpawnX < 40f)
         {
-            bool makeGap = groundSinceGap >= 2 &&
-                           Random.Range(0, 4) == 0;
+            bool makeGap = groundSinceGap >= 3 &&
+                           Random.Range(0, 6) == 0;
 
             SpawnGround(makeGap);
         }
