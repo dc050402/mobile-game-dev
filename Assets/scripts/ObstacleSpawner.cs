@@ -13,7 +13,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float maxSpeed = 7f;
 
     public float groundCheckDistance = 2f;
-    public float safeGroundWidth = 4f;
+    public float safeGroundWidth = 6f;
 
     public float normalObstacleOffset = -0.3f;
     public float lowObstacleOffset = 0.5f;

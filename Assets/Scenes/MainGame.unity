@@ -621,7 +621,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 6
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1119,7 +1119,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6114871, g: 0.4708971, b: 0.6981132, a: 1}
   m_Intensity: 2
   m_Range: 10
   m_SpotAngle: 30
@@ -1163,8 +1163,8 @@ Light:
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
-  m_ColorTemperature: 5000
-  m_UseColorTemperature: 1
+  m_ColorTemperature: 15432
+  m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
@@ -1927,7 +1927,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.34, y: 0.99, z: 0}
-  m_LocalScale: {x: 2.7854, y: 2.7854, z: 2.7854}
+  m_LocalScale: {x: 3.3761833, y: 3.3761833, z: 3.3761833}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1178541007}
@@ -4335,11 +4335,11 @@ MonoBehaviour:
   obstaclePrefab: {fileID: 6312834673292892588, guid: cd5a9a4db8f1cc749bd29dc0351830bd, type: 3}
   lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
   minSpawnTime: 1
-  maxSpawnTime: 5
+  maxSpawnTime: 3
   baseSpeed: 5
   maxSpeed: 5
   groundCheckDistance: 5
-  safeGroundWidth: 1
+  safeGroundWidth: 4
   normalObstacleOffset: -0.3
   lowObstacleOffset: 0.5
 --- !u!4 &1454757750
@@ -4652,8 +4652,8 @@ Transform:
   m_GameObject: {fileID: 1474378936}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.18, y: 0, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.5}
+  m_LocalPosition: {x: -1.52, y: 0, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -4672,7 +4672,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   jumpForce: 11
   slideDuration: 0.8
-  slideHeight: 0.5
+  slideHeight: 0.3
 --- !u!95 &1474378942
 Animator:
   serializedVersion: 7

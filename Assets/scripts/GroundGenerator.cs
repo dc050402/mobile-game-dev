@@ -64,8 +64,10 @@ public class GroundGenerator : MonoBehaviour
             }
         }
 
-        bool makeGap = groundSinceGap >= 3 &&
-                       Random.Range(0, 6) == 0;
+        // Make gaps less frequent and keep more ground
+        // between consecutive gaps.
+        bool makeGap = groundSinceGap >= 5 &&
+                       Random.Range(0, 8) == 0;
 
         float gapWidth = 0f;
 
@@ -89,7 +91,9 @@ public class GroundGenerator : MonoBehaviour
 
         Vector3 newPosition = ground.transform.position;
 
-        newPosition.x = rightmostX + groundWidth + gapWidth - groundOverlap;
+        newPosition.x =
+            rightmostX + groundWidth + gapWidth - groundOverlap;
+
         newPosition.y = groundHeight;
 
         ground.transform.position = newPosition;
