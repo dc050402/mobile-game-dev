@@ -15,6 +15,8 @@ public class GroundGenerator : MonoBehaviour
     private float nextSpawnX = 0f;
     private int groundSinceGap = 0;
 
+    public bool gapRecentlySpawned = false;
+
     void Start()
     {
         for (int i = 0; i < 8; i++)
@@ -40,6 +42,8 @@ public class GroundGenerator : MonoBehaviour
     {
         if (makeGap)
         {
+            gapRecentlySpawned = true;
+
             float randomGapWidth = Random.Range(0, 3) switch
             {
                 0 => smallGap,
