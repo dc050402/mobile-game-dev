@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
 
         // Keyboard jump
         if (Keyboard.current != null &&
-            Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded && !isSliding)
+            Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
             Jump();
         }
@@ -105,10 +105,15 @@ public class PlayerController : MonoBehaviour
         {
             if (isSliding)
             {
-                StopCoroutine(slideCoroutine);
+                if (slideCoroutine != null)
+                {
+                    StopCoroutine(slideCoroutine);
+                    slideCoroutine = null;
+                }
+
                 box.size = originalSize;
                 isSliding = false;
-                slideCoroutine = null;
+                animator.SetBool("IsSliding", false);
             }
 
             Jump();
@@ -146,10 +151,14 @@ public class PlayerController : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
+        {
             isGrounded = true;
             animator.SetBool("IsJumping", false);
+        }
 
         if (collision.gameObject.CompareTag("Obstacle"))
+        {
             FindFirstObjectByType<GameManager>().GameOver();
+        }
     }
 }

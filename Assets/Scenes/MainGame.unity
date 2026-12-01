@@ -375,7 +375,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -195.76918, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2593,7 +2593,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -63.929832, w: 0}
+  m_margin: {x: 0, y: 0, z: -263.7989, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4505,8 +4505,8 @@ MonoBehaviour:
   minSpawnTime: 2
   maxSpawnTime: 4
   minDistanceFromObstacle: 20
-  minSpawnHeight: 1
-  maxSpawnHeight: -1
+  minSpawnHeight: -1
+  maxSpawnHeight: 0.5
   scrollSpeed: 5
 --- !u!4 &1431616778
 Transform:
