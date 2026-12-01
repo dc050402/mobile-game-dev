@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GroundGenerator : MonoBehaviour
 {
@@ -12,62 +13,82 @@ public class GroundGenerator : MonoBehaviour
     public float mediumGap = 0.5f;
     public float largeGap = 0.7f;
 
-    private float nextSpawnX = 0f;
-    private int groundSinceGap = 0;
-
     public bool gapRecentlySpawned = false;
+
+    private List<GameObject> groundPool = new List<GameObject>();
+    private int groundSinceGap = 0;
 
     void Start()
     {
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < 12; i++)
         {
-            SpawnGround(false);
+            GameObject ground = Instantiate(
+                groundPrefab,
+                new Vector3(
+                    i * groundWidth + groundWidth / 2f,
+                    -3f,
+                    0f
+                ),
+                Quaternion.identity
+            );
+
+            ground.transform.localScale = Vector3.one;
+
+            GroundSectionMovement movement =
+                ground.GetComponent<GroundSectionMovement>();
+
+            if (movement == null)
+                movement = ground.AddComponent<GroundSectionMovement>();
+
+            movement.speed = scrollSpeed;
+            movement.generator = this;
+
+            groundPool.Add(ground);
         }
+
+        groundSinceGap = 12;
     }
 
-    void Update()
+    public void RecycleGround(GameObject ground)
     {
-        nextSpawnX -= scrollSpeed * Time.deltaTime;
+        float rightmostX = float.MinValue;
 
-        if (nextSpawnX < 40f)
+        foreach (GameObject section in groundPool)
         {
-            bool makeGap = groundSinceGap >= 3 &&
-                           Random.Range(0, 6) == 0;
-
-            SpawnGround(makeGap);
+            if (section != ground &&
+                section.transform.position.x > rightmostX)
+            {
+                rightmostX = section.transform.position.x;
+            }
         }
-    }
 
-    void SpawnGround(bool makeGap)
-    {
+        bool makeGap = groundSinceGap >= 3 &&
+                       Random.Range(0, 6) == 0;
+
+        float gapWidth = 0f;
+
         if (makeGap)
         {
-            gapRecentlySpawned = true;
-
-            float randomGapWidth = Random.Range(0, 3) switch
+            gapWidth = Random.Range(0, 3) switch
             {
                 0 => smallGap,
                 1 => mediumGap,
                 _ => largeGap
             };
 
-            nextSpawnX += randomGapWidth;
             groundSinceGap = 0;
+            gapRecentlySpawned = true;
         }
         else
         {
-            GameObject ground = Instantiate(
-                groundPrefab,
-                new Vector3(nextSpawnX + groundWidth / 2f, -3f, 0f),
-                Quaternion.identity
-            );
-
-            ground.transform.localScale = Vector3.one;
-
-            ground.AddComponent<GroundSectionMovement>().speed = scrollSpeed;
-
-            nextSpawnX += groundWidth;
             groundSinceGap++;
+            gapRecentlySpawned = false;
         }
+
+        Vector3 newPosition = ground.transform.position;
+
+        newPosition.x = rightmostX + groundWidth + gapWidth;
+
+        ground.transform.position = newPosition;
     }
 }

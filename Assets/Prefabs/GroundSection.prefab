@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7173242496589364363}
   m_Layer: 0
   m_Name: Dirt (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 7831591684790641700}
   m_Layer: 0
   m_Name: Dirt
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 7436809381568681015}
   - component: {fileID: 4219168928137789559}
   - component: {fileID: -4340011309599506843}
+  - component: {fileID: -2132256286195611734}
   m_Layer: 0
   m_Name: GroundSection
   m_TagString: Ground
@@ -350,3 +351,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &-2132256286195611734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7139279985381653072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5299da3dad4069642a846a91a9b38f85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundSectionMovement
+  speed: 5
+  generator: {fileID: 0}

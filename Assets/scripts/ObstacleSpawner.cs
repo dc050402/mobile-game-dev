@@ -29,41 +29,57 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (timer >= nextSpawnTime)
         {
-            if (HasSafeGround())
-            {
-                SpawnObstacle();
-            }
 
+    if (HasSafeGround())
+    {
+        SpawnObstacle();
+    }
             timer = 0f;
             SetNextSpawnTime();
         }
     }
 
+
     bool HasSafeGround()
     {
         float halfWidth = safeGroundWidth / 2f;
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i <= 8; i++)
         {
             float x = Mathf.Lerp(
                 transform.position.x - halfWidth,
                 transform.position.x + halfWidth,
-                i / 4f
+                i / 8f
             );
 
-            Vector2 checkPosition = new Vector2(
-                x,
-                transform.position.y - 1f
-            );
+            Vector2 checkPosition = new Vector2(x, 5f);
 
             RaycastHit2D hit = Physics2D.Raycast(
-                checkPosition,
+                new Vector2(x, 5f),
                 Vector2.down,
-                groundCheckDistance
+                10f
             );
 
-            if (hit.collider == null ||
-                !hit.collider.CompareTag("Ground"))
+            Debug.DrawRay(
+                new Vector3(x, 5f, 0f),
+                Vector3.down * 10f,
+                Color.red
+            );
+
+            if (hit.collider != null)
+            {
+                Debug.Log("Hit: " + hit.collider.name);
+            }
+            else
+            {
+                Debug.Log("Nothing hit at X: " + x);
+            }
+
+            Debug.Log(hit.collider != null
+            ? "Ground check hit: " + hit.collider.name
+            : "Ground check found nothing");
+
+            if (hit.collider == null)
             {
                 return false;
             }
@@ -73,8 +89,10 @@ public class ObstacleSpawner : MonoBehaviour
     }
 
 
+
     void SpawnObstacle()
     {
+        Debug.Log("Spawning obstacle");
         GameManager gm = FindFirstObjectByType<GameManager>();
 
         float difficultyProgress = Mathf.InverseLerp(

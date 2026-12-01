@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public GameObject zenModeButton;
     public TMP_Text scoreText;
     public TMP_Text energyText;
+    public TMP_Text highScoreText;
+    private int highScore;
 
     private float score;
     private bool isGameOver;
@@ -102,6 +104,8 @@ public class GameManager : MonoBehaviour
 
         UpdateScore();
         UpdateEnergy();
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
+        UpdateHighScore();
     }
 
     void Update()
@@ -133,6 +137,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void UpdateHighScore()
+    {
+        if (highScoreText != null)
+        {
+            highScoreText.text = "Best: " + highScore;
+        }
+    }
+
     void UpdateEnergy()
     {
         targetBarFill = (float)zenEnergy / maxZenEnergy;
@@ -154,6 +166,18 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         isGameOver = true;
+
+        int finalScore = Mathf.FloorToInt(score);
+
+        if (finalScore > highScore)
+        {
+            highScore = finalScore;
+
+            PlayerPrefs.SetInt("HighScore", highScore);
+            PlayerPrefs.Save();
+
+            UpdateHighScore();
+        }
 
         if (zenModeButton != null)
         {
