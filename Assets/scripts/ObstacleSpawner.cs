@@ -13,7 +13,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float maxSpeed = 7f;
 
     public float groundCheckDistance = 2f;
-    public float safeGroundWidth = 3f;
+    public float safeGroundWidth = 4f;
 
     private float timer;
     private float nextSpawnTime;
@@ -43,39 +43,33 @@ public class ObstacleSpawner : MonoBehaviour
     {
         float halfWidth = safeGroundWidth / 2f;
 
-        Vector2 leftCheck = new Vector2(
-            transform.position.x - halfWidth,
-            transform.position.y - 1f
-        );
+        for (int i = 0; i < 5; i++)
+        {
+            float x = Mathf.Lerp(
+                transform.position.x - halfWidth,
+                transform.position.x + halfWidth,
+                i / 4f
+            );
 
-        Vector2 middleCheck = new Vector2(
-            transform.position.x,
-            transform.position.y - 1f
-        );
+            Vector2 checkPosition = new Vector2(
+                x,
+                transform.position.y - 1f
+            );
 
-        Vector2 rightCheck = new Vector2(
-            transform.position.x + halfWidth,
-            transform.position.y - 1f
-        );
+            RaycastHit2D hit = Physics2D.Raycast(
+                checkPosition,
+                Vector2.down,
+                groundCheckDistance
+            );
 
-        RaycastHit2D leftHit = Physics2D.Raycast(
-            leftCheck, Vector2.down, groundCheckDistance
-        );
+            if (hit.collider == null ||
+                !hit.collider.CompareTag("Ground"))
+            {
+                return false;
+            }
+        }
 
-        RaycastHit2D middleHit = Physics2D.Raycast(
-            middleCheck, Vector2.down, groundCheckDistance
-        );
-
-        RaycastHit2D rightHit = Physics2D.Raycast(
-            rightCheck, Vector2.down, groundCheckDistance
-        );
-
-        return leftHit.collider != null &&
-            middleHit.collider != null &&
-            rightHit.collider != null &&
-            leftHit.collider.CompareTag("Ground") &&
-            middleHit.collider.CompareTag("Ground") &&
-            rightHit.collider.CompareTag("Ground");
+        return true;
     }
 
 
@@ -103,7 +97,7 @@ public class ObstacleSpawner : MonoBehaviour
         {
             Vector2 lowPosition = new Vector2(
                 transform.position.x,
-                transform.position.y + 1.2f
+                transform.position.y + 0.8f
             );
 
             obstacle = Instantiate(
