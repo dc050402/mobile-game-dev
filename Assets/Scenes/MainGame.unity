@@ -1248,7 +1248,7 @@ MonoBehaviour:
   zenModeButton: {fileID: 1693476593}
   scoreText: {fileID: 845719446}
   energyText: {fileID: 0}
-  highScoreText: {fileID: 0}
+  highScoreText: {fileID: 42289177}
   zenEnergy: 0
   maxZenEnergy: 100
   barSmoothSpeed: 3
