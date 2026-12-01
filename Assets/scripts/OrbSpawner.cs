@@ -4,6 +4,7 @@ using UnityEngine;
 public class OrbSpawner : MonoBehaviour
 {
     public GameObject orbPrefab;
+    public GameObject goldenShardPrefab;
 
     public float minSpawnTime = 2f;
     public float maxSpawnTime = 4f;
@@ -53,8 +54,12 @@ public class OrbSpawner : MonoBehaviour
         if (obstacle != null && obstacle.CompareTag("Obstacle"))
             return;
 
+        GameObject collectiblePrefab = Random.value < 0.3f
+            ? goldenShardPrefab
+            : orbPrefab;
+
         GameObject orb = Instantiate(
-            orbPrefab,
+            collectiblePrefab,
             spawnPosition,
             Quaternion.identity
         );

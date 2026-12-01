@@ -4501,6 +4501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrbSpawner
   orbPrefab: {fileID: 3380196108671051701, guid: 19fcd43d8acb1d54c885a69e798aa034, type: 3}
+  goldenShardPrefab: {fileID: 6170656765743735403, guid: 6adf1459243ff1948afcb63cd5595bce, type: 3}
   minSpawnTime: 2
   maxSpawnTime: 4
   minDistanceFromObstacle: 20
