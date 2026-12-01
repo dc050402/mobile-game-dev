@@ -15,6 +15,9 @@ public class ObstacleSpawner : MonoBehaviour
     public float groundCheckDistance = 2f;
     public float safeGroundWidth = 4f;
 
+    public float normalObstacleOffset = -0.3f;
+    public float lowObstacleOffset = 0.5f;
+
     private float timer;
     private float nextSpawnTime;
 
@@ -29,16 +32,15 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (timer >= nextSpawnTime)
         {
+            if (HasSafeGround())
+            {
+                SpawnObstacle();
+            }
 
-    if (HasSafeGround())
-    {
-        SpawnObstacle();
-    }
             timer = 0f;
             SetNextSpawnTime();
         }
     }
-
 
     bool HasSafeGround()
     {
@@ -52,8 +54,6 @@ public class ObstacleSpawner : MonoBehaviour
                 i / 8f
             );
 
-            Vector2 checkPosition = new Vector2(x, 5f);
-
             RaycastHit2D hit = Physics2D.Raycast(
                 new Vector2(x, 5f),
                 Vector2.down,
@@ -66,20 +66,8 @@ public class ObstacleSpawner : MonoBehaviour
                 Color.red
             );
 
-            if (hit.collider != null)
-            {
-                Debug.Log("Hit: " + hit.collider.name);
-            }
-            else
-            {
-                Debug.Log("Nothing hit at X: " + x);
-            }
-
-            Debug.Log(hit.collider != null
-            ? "Ground check hit: " + hit.collider.name
-            : "Ground check found nothing");
-
-            if (hit.collider == null)
+            if (hit.collider == null ||
+                !hit.collider.CompareTag("Ground"))
             {
                 return false;
             }
@@ -88,11 +76,10 @@ public class ObstacleSpawner : MonoBehaviour
         return true;
     }
 
-
-
     void SpawnObstacle()
     {
         Debug.Log("Spawning obstacle");
+
         GameManager gm = FindFirstObjectByType<GameManager>();
 
         float difficultyProgress = Mathf.InverseLerp(
@@ -107,30 +94,39 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (Random.value < 0.5f)
         {
+            Vector2 normalPosition = new Vector2(
+                transform.position.x,
+                transform.position.y + normalObstacleOffset
+            );
+
             obstacle = Instantiate(
-                obstaclePrefab, transform.position, Quaternion.identity
+                obstaclePrefab,
+                normalPosition,
+                Quaternion.identity
             );
         }
         else
         {
             Vector2 lowPosition = new Vector2(
                 transform.position.x,
-                transform.position.y + 0.8f
+                transform.position.y + lowObstacleOffset
             );
 
             obstacle = Instantiate(
-                lowObstaclePrefab, lowPosition, Quaternion.identity
+                lowObstaclePrefab,
+                lowPosition,
+                Quaternion.identity
             );
         }
 
-        ObstacleMovement movement = obstacle.GetComponent<ObstacleMovement>();
+        ObstacleMovement movement =
+            obstacle.GetComponent<ObstacleMovement>();
 
         if (movement != null)
         {
             movement.speed = currentSpeed;
         }
     }
-
 
     void SetNextSpawnTime()
     {

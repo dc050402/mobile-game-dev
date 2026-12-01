@@ -8,6 +8,8 @@ public class GroundGenerator : MonoBehaviour
     public float scrollSpeed = 5f;
 
     public float groundWidth = 1f;
+    public float groundHeight = -2.5f;
+    public float groundOverlap = 0.02f;
 
     public float smallGap = 0.3f;
     public float mediumGap = 0.5f;
@@ -26,7 +28,7 @@ public class GroundGenerator : MonoBehaviour
                 groundPrefab,
                 new Vector3(
                     i * groundWidth + groundWidth / 2f,
-                    -3f,
+                    groundHeight,
                     0f
                 ),
                 Quaternion.identity
@@ -87,7 +89,8 @@ public class GroundGenerator : MonoBehaviour
 
         Vector3 newPosition = ground.transform.position;
 
-        newPosition.x = rightmostX + groundWidth + gapWidth;
+        newPosition.x = rightmostX + groundWidth + gapWidth - groundOverlap;
+        newPosition.y = groundHeight;
 
         ground.transform.position = newPosition;
     }
