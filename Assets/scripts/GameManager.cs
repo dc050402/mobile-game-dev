@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -110,6 +111,15 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (isPaused)
+                ReturnToMainMenu();
+            else
+                PauseGame();
+        }
+
         if (isGameOver || isPaused) return;
 
         difficulty += difficultyIncrease * Time.deltaTime;
@@ -209,7 +219,10 @@ public class GameManager : MonoBehaviour
     {
         isPaused = false;
         pausePanel.SetActive(false);
-        Time.timeScale = 1f;
+
+        Time.timeScale = isZenModeActive
+            ? slowMotionScale
+            : 1f;
     }
 
     public void TogglePause()
