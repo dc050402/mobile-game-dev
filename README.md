@@ -1,29 +1,71 @@
 # Mobile-Game-Dev
 
-mobile game development module repository
+Repository for mobile game development module project, DriftWake.
 
 ## Android Keystore
 
-Keystore file: zenrun-release.keystore Location: C:\Users\dylco\Documents\GameSecrets Alias: zenrun Validity: 50 years
+- **Keystore file:** `zenrun-release.keystore`
+- **Location:** Stored outside the project directory.
+- **Alias:** `zenrun`
+- **Validity:** 50 years
 
-The keystore is stored outside of the project directory. Passwords are stored securely in the password manager and are not included with this repository.
+The keystore is stored separately from the project directory. Passwords are stored securely in a password manager and are not included in this repository.
 
-A backup of the keystore is stored in a second encrypted location.
+An encrypted backup of the keystore is also maintained in a separate location.
+
+**Security:** The keystore and its passwords must never be committed to the repository.
 
 ## Build Instructions
 
-Open Project in Unity Open File -> Build Profiles Select Android Release build profile Confirm that Android platform is selected Ensure package name and version is correct Ensure the release keystore is selected Click Build Save APK to Builds/ Using abd install, aok can be installed on a connecteed Android devid.
+### Android Release Build
 
-Development build use the android dev build profile.
+1. Open the project in Unity.
+2. Open **File → Build Profiles**.
+3. Select the Android Release build profile.
+4. Confirm that Android is the selected platform.
+5. Check that the package name and application version are correct.
+6. Ensure the release keystore is selected.
+7. Click **Build**.
+8. Save the generated APK in the `releases/` directory.
+
+### Installing the APK
+
+The APK can be installed on a connected Android device using Android Debug Bridge (ADB).
+
+Example command:
+
+```bash
+adb install releases/Driftwake-x.x.x.apk
+```
+
+### Development Build
+
+For testing purposes, use the Android Development Build profile instead of the release profile.
 
 ## Repository Structure
 
-Main branch is where all stable code will go for publishing/production. Develop branch will be used to merge new features from feature branches to be tested before hitting the stable release. All new features will be worked on in a seperate feature branch with a clear naming distinction of the branch being used.
+The repository uses a branch-based development workflow:
+
+- **Main:** Contains stable code intended for production releases.
+- **Develop:** Used to combine and test new features before merging them into the main branch.
+- **Feature branches:** Used for individual features and changes. Branches should have clear names describing the work being completed.
 
 ## Release Artefacts
 
-Release APKs are stored in the `/releases/` folder.
+Final Android release APKs are stored in the `releases/` directory.
 
 Example:
 
-releases/MyGame-0.1.0.apk
+```text
+releases/
+└── ZenRun-0.1.0.apk
+```
+
+## Development Environment
+
+- **Engine:** Unity 6000.3.10f.1
+- **Platform:** Android
+- **Architecture:** ARM64
+- **Scripting backend:** IL2CPP
+- **Test device:** Samsung Galaxy A05s
+
