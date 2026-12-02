@@ -28,21 +28,13 @@ public class ObstacleSpawner : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("Obstacle Spawner is running");
         timer += Time.deltaTime;
 
         if (timer >= nextSpawnTime)
         {
-            Debug.Log("Spawn timer reached");
-
             if (HasSafeGround())
             {
-                Debug.Log("Safe ground detected");
                 SpawnObstacle();
-            }
-            else
-            {
-                Debug.Log("Safe ground check FAILED");
             }
 
             timer = 0f;
@@ -54,12 +46,12 @@ public class ObstacleSpawner : MonoBehaviour
     {
         float halfWidth = safeGroundWidth / 2f;
 
-        for (int i = 0; i <= 8; i++)
+        for (int i = 0; i <= 4; i++)
         {
             float x = Mathf.Lerp(
                 transform.position.x - halfWidth,
                 transform.position.x + halfWidth,
-                i / 8f
+                i / 4f
             );
 
             RaycastHit2D hit = Physics2D.Raycast(
@@ -86,8 +78,6 @@ public class ObstacleSpawner : MonoBehaviour
 
     void SpawnObstacle()
     {
-        Debug.Log("Spawning obstacle");
-
         GameManager gm = FindFirstObjectByType<GameManager>();
 
         float difficultyProgress = Mathf.InverseLerp(

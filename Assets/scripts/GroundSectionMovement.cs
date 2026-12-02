@@ -10,7 +10,7 @@ public class GroundSectionMovement : MonoBehaviour
     {
         transform.position += Vector3.left * speed * Time.deltaTime;
 
-        if (transform.position.x < -9f && generator != null)
+        if (transform.position.x < -6f && generator != null)
         {
             generator.RecycleGround(gameObject);
         }
