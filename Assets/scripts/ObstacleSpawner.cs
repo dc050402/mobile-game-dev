@@ -10,6 +10,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float maxSpawnTime = 2f;
 
     public float sideDistance = 1.5f;
+    public float gapClearance = 2f;
 
     public float normalObstacleOffset = -0.3f;
     public float lowObstacleOffset = 0.5f;
@@ -44,23 +45,14 @@ public class ObstacleSpawner : MonoBehaviour
     bool HasSafeGround()
     {
         float x = transform.position.x;
-        float halfWidth = 1.5f;
 
-        for (int i = 0; i <= 10; i++)
+        // Check the spawn position and both sides.
+        for (float distance = -gapClearance;
+             distance <= gapClearance;
+             distance += 0.5f)
         {
-            float checkX = x - halfWidth + (i * (halfWidth * 2f / 10f));
-
-            RaycastHit2D hit = Physics2D.Raycast(
-                new Vector2(checkX, 5f),
-                Vector2.down,
-                10f
-            );
-
-            if (hit.collider == null ||
-                !hit.collider.CompareTag("Ground"))
-            {
+            if (!CheckGround(x + distance))
                 return false;
-            }
         }
 
         return true;
