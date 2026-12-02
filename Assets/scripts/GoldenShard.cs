@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class GoldenShard : MonoBehaviour
 {
+    public GameObject collectEffect;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -13,6 +15,15 @@ public class GoldenShard : MonoBehaviour
             if (gm != null)
             {
                 gm.AddScore(50);
+            }
+
+            if (collectEffect != null)
+            {
+                Instantiate(
+                    collectEffect,
+                    transform.position,
+                    Quaternion.identity
+                );
             }
 
             Destroy(gameObject);

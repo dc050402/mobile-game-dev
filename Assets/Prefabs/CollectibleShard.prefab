@@ -142,6 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a646b256f65d6fb4bad4f3f055943dce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldenShard
+  collectEffect: {fileID: 2260431811864793903, guid: 7e5ad1a80ac94b440a21bb4523f5e20f, type: 3}
 --- !u!50 &5187648093833292565
 Rigidbody2D:
   serializedVersion: 5

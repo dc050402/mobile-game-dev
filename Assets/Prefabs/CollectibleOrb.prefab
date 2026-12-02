@@ -141,3 +141,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bda9c6050f21db4d9428cba713c5315, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleOrb
+  collectEffect: {fileID: 2260431811864793903, guid: 45bdd781f132d17479542f6938f85c2d, type: 3}

@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public float jumpForce = 10f;
     public float slideDuration = 0.8f;
     public float slideHeight = 0.5f;
+    public ParticleSystem landingDust;
 
     private Rigidbody2D rb;
     private BoxCollider2D box;
@@ -138,6 +139,11 @@ public class PlayerController : MonoBehaviour
         {
             AudioManager.Instance.PlayLand();
             animator.SetBool("IsJumping", false);
+
+            if (landingDust != null)
+            {
+                landingDust.Play();
+            }
         }
     }
 
@@ -197,10 +203,13 @@ public class PlayerController : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            GameManager gm = FindFirstObjectByType<GameManager>();
+            CameraShake shake = Camera.main.GetComponent<CameraShake>();
 
-            if (gm != null)
-                gm.GameOver();
+            if (shake != null)
+                shake.Shake();
+
+            GameManager gm = FindFirstObjectByType<GameManager>();
+            if (gm != null) gm.GameOver();
         }
     }
 
