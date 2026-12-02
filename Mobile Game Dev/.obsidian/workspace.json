@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Development Journal/04 - Technical Deep Dive.md",
+                "file": "Development Journal/05 - Testing and QA.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "04 - Technical Deep Dive"
+              "title": "05 - Testing and QA"
             }
           },
           {
@@ -113,7 +113,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Development Journal/04 - Technical Deep Dive.md",
+                "file": "Development Journal/05 - Testing and QA.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -175,7 +175,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Development Journal/04 - Technical Deep Dive.md",
+                "file": "Development Journal/05 - Testing and QA.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -206,12 +206,16 @@
   "active": "7734e4726f2df34a",
   "lastOpenFiles": [
     "Development Journal/03 - Performance Optimisation.md",
+    "Development Journal/05 - Testing and QA.md",
+    "Pasted image 20261202020409.png",
+    "Pasted image 20261202020230.png",
+    "Pasted image 20261202020900.png",
+    "Pasted image 20261202020905.png",
+    "Development Journal/04 - Technical Deep Dive.md",
     "Development Journal/02 - Timeline of Decisions and Scope Changes.md",
     "Development Journal/01 - Project Overview.md",
     "Development Journal/07 - Final Reflection.md",
     "Development Journal/06 - AI Assisted Coding Statement.md",
-    "Development Journal/05 - Testing and QA.md",
-    "Development Journal/04 - Technical Deep Dive.md",
     "Untitled.md",
     "Untitled",
     "Welcome.md",

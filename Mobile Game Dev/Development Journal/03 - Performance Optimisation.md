@@ -9,3 +9,9 @@ To improve performance further, I discovered that removing the Directional Light
 After making and testing these changes, I was able to achieve 60 FPS on the Samsung Galaxy A05s. This brought the frame time down from approximately 24 ms to around 16.67 ms. Reaching this target was important because it showed that the game could run more smoothly on the intended hardware without significantly reducing its visual quality.
 
 This process taught me the importance of profiling and testing on the actual target device. Initially, I was considering changing individual sprites and gameplay systems without knowing what was causing the slowdown. Using the Profiler gave me more useful information and helped me make decisions based on actual results rather than assumptions.
+
+Profiler before Fixes:
+
+Unity Profiler after Performance Fixes:
+
+![[Pasted image 20261202020230.png]]
