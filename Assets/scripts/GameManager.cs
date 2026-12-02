@@ -23,7 +23,9 @@ public class GameManager : MonoBehaviour
     public int maxZenEnergy = 100;
     public float barSmoothSpeed = 3f;
     private float targetBarFill = 0f;
+
     public Image zenBarFill;
+    public ZenRippleEffect zenRipple;
 
     public float zenModeDuration = 5f;
     public float slowMotionScale = 0.5f;
@@ -99,6 +101,9 @@ public class GameManager : MonoBehaviour
 
         zenEnergy = 0;
         UpdateEnergy();
+
+        if (zenRipple != null)
+        zenRipple.PlayRipple();
 
         StartCoroutine(ZenModeCoroutine());
     }
