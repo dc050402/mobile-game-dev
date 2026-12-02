@@ -190,6 +190,9 @@ public class GameManager : MonoBehaviour
 
         isGameOver = true;
 
+        if (AudioManager.Instance != null)
+        AudioManager.Instance.SetSlowMotionMusic(false);
+
         int finalScore = Mathf.FloorToInt(score);
 
         if (finalScore > highScore)
@@ -214,6 +217,10 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetSlowMotionMusic(false);
+
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().buildIndex
         );
