@@ -27,8 +27,9 @@ public class GameManager : MonoBehaviour
     public float zenModeDuration = 5f;
     public float slowMotionScale = 0.5f;
 
+    public float currentGameSpeed = 5f;
     public float difficulty = 1f;
-    public float difficultyIncrease = 0.05f;
+    public float difficultyIncrease = 0.0001f;
     public float maxDifficulty = 1.5f;
 
     private bool isZenModeActive = false;
@@ -124,6 +125,11 @@ public class GameManager : MonoBehaviour
 
         difficulty += difficultyIncrease * Time.deltaTime;
         difficulty = Mathf.Min(difficulty, maxDifficulty);
+        currentGameSpeed = Mathf.Lerp(
+            5f,
+            7f,
+            Mathf.InverseLerp(1f, maxDifficulty, difficulty)
+        );
 
         if (zenBarFill != null && !isZenModeActive)
         {

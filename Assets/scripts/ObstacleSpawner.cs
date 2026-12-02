@@ -6,20 +6,22 @@ public class ObstacleSpawner : MonoBehaviour
     public GameObject obstaclePrefab;
     public GameObject lowObstaclePrefab;
 
-    public float minSpawnTime = 2f;
-    public float maxSpawnTime = 4f;
+    public float minSpawnTime = 1f;
+    public float maxSpawnTime = 2f;
 
-    public float baseSpeed = 5f;
-    public float maxSpeed = 7f;
+    public float sideDistance = 1.5f;
 
-    public float groundCheckDistance = 2f;
-    public float safeGroundWidth = 4f;
+    public float normalObstacleOffset = -0.3f;
+    public float lowObstacleOffset = 0.5f;
 
     private float timer;
     private float nextSpawnTime;
 
+    private GameManager gm;
+
     void Start()
     {
+        gm = FindFirstObjectByType<GameManager>();
         SetNextSpawnTime();
     }
 
@@ -29,57 +31,33 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (timer >= nextSpawnTime)
         {
+            if (HasSafeGround())
+            {
+                SpawnObstacle();
+            }
 
-    if (HasSafeGround())
-    {
-        SpawnObstacle();
-    }
             timer = 0f;
             SetNextSpawnTime();
         }
     }
 
-
     bool HasSafeGround()
     {
-        float halfWidth = safeGroundWidth / 2f;
+        float x = transform.position.x;
+        float halfWidth = 1.5f;
 
-        for (int i = 0; i <= 8; i++)
+        for (int i = 0; i <= 10; i++)
         {
-            float x = Mathf.Lerp(
-                transform.position.x - halfWidth,
-                transform.position.x + halfWidth,
-                i / 8f
-            );
-
-            Vector2 checkPosition = new Vector2(x, 5f);
+            float checkX = x - halfWidth + (i * (halfWidth * 2f / 10f));
 
             RaycastHit2D hit = Physics2D.Raycast(
-                new Vector2(x, 5f),
+                new Vector2(checkX, 5f),
                 Vector2.down,
                 10f
             );
 
-            Debug.DrawRay(
-                new Vector3(x, 5f, 0f),
-                Vector3.down * 10f,
-                Color.red
-            );
-
-            if (hit.collider != null)
-            {
-                Debug.Log("Hit: " + hit.collider.name);
-            }
-            else
-            {
-                Debug.Log("Nothing hit at X: " + x);
-            }
-
-            Debug.Log(hit.collider != null
-            ? "Ground check hit: " + hit.collider.name
-            : "Ground check found nothing");
-
-            if (hit.collider == null)
+            if (hit.collider == null ||
+                !hit.collider.CompareTag("Ground"))
             {
                 return false;
             }
@@ -88,49 +66,57 @@ public class ObstacleSpawner : MonoBehaviour
         return true;
     }
 
+    bool CheckGround(float x)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(
+            new Vector2(x, 5f),
+            Vector2.down,
+            10f
+        );
 
+        return hit.collider != null &&
+               hit.collider.CompareTag("Ground");
+    }
 
     void SpawnObstacle()
     {
-        Debug.Log("Spawning obstacle");
-        GameManager gm = FindFirstObjectByType<GameManager>();
-
-        float difficultyProgress = Mathf.InverseLerp(
-            1f, gm.maxDifficulty, gm.difficulty
-        );
-
-        float currentSpeed = Mathf.Lerp(
-            baseSpeed, maxSpeed, difficultyProgress
-        );
+        if (gm == null) return;
 
         GameObject obstacle;
 
         if (Random.value < 0.5f)
         {
+            Vector2 position = new Vector2(
+                transform.position.x,
+                transform.position.y + normalObstacleOffset
+            );
+
             obstacle = Instantiate(
-                obstaclePrefab, transform.position, Quaternion.identity
+                obstaclePrefab,
+                position,
+                Quaternion.identity
             );
         }
         else
         {
-            Vector2 lowPosition = new Vector2(
+            Vector2 position = new Vector2(
                 transform.position.x,
-                transform.position.y + 0.8f
+                transform.position.y + lowObstacleOffset
             );
 
             obstacle = Instantiate(
-                lowObstaclePrefab, lowPosition, Quaternion.identity
+                lowObstaclePrefab,
+                position,
+                Quaternion.identity
             );
         }
 
-        ObstacleMovement movement = obstacle.GetComponent<ObstacleMovement>();
+        ObstacleMovement movement =
+            obstacle.GetComponent<ObstacleMovement>();
 
         if (movement != null)
-        {
-            movement.speed = currentSpeed;
-        }
+            movement.speed = gm.currentGameSpeed;
     }
-
 
     void SetNextSpawnTime()
     {

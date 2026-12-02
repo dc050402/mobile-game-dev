@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
@@ -60,15 +61,20 @@ public class PlayerController : MonoBehaviour
                 CheckSwipe(Mouse.current.position.ReadValue());
         }
 
-        // Keyboard jump
+        // Keyboard jump, including while sliding
         if (Keyboard.current != null &&
-            Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             Jump();
         }
 
         if (transform.position.y < -6f)
-            FindFirstObjectByType<GameManager>().GameOver();
+        {
+            GameManager gm = FindFirstObjectByType<GameManager>();
+
+            if (gm != null)
+                gm.GameOver();
+        }
     }
 
     bool IsTouchOverUI(Vector2 position)
@@ -96,26 +102,13 @@ public class PlayerController : MonoBehaviour
 
     void CheckSwipe(Vector2 endPosition)
     {
-        float difference = endPosition.y - startPosition.y;
-
         if (!isGrounded)
             return;
 
+        float difference = endPosition.y - startPosition.y;
+
         if (Mathf.Abs(difference) < 80 || difference > 0)
         {
-            if (isSliding)
-            {
-                if (slideCoroutine != null)
-                {
-                    StopCoroutine(slideCoroutine);
-                    slideCoroutine = null;
-                }
-
-                box.size = originalSize;
-                isSliding = false;
-                animator.SetBool("IsSliding", false);
-            }
-
             Jump();
         }
         else if (!isSliding)
@@ -126,8 +119,26 @@ public class PlayerController : MonoBehaviour
 
     void Jump()
     {
+        if (!isGrounded)
+            return;
+
+        // Cancel an active slide before jumping
+        if (isSliding)
+        {
+            if (slideCoroutine != null)
+            {
+                StopCoroutine(slideCoroutine);
+                slideCoroutine = null;
+            }
+
+            box.size = originalSize;
+            isSliding = false;
+            animator.SetBool("IsSliding", false);
+        }
+
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
         isGrounded = false;
         animator.SetBool("IsJumping", true);
     }
@@ -135,6 +146,10 @@ public class PlayerController : MonoBehaviour
     IEnumerator Slide()
     {
         isSliding = true;
+        rb.linearVelocity = new Vector2(
+            rb.linearVelocity.x,
+            -5f
+        );
         animator.SetBool("IsSliding", true);
 
         box.size = new Vector2(originalSize.x, slideHeight);
@@ -158,7 +173,10 @@ public class PlayerController : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            FindFirstObjectByType<GameManager>().GameOver();
+            GameManager gm = FindFirstObjectByType<GameManager>();
+
+            if (gm != null)
+                gm.GameOver();
         }
     }
 }
