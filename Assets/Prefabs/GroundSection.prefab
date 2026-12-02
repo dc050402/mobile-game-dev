@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6824258718934062734}
   - component: {fileID: 7173242496589364363}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Dirt (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4378386705885068267}
   - component: {fileID: 7831591684790641700}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Dirt
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 4219168928137789559}
   - component: {fileID: -4340011309599506843}
   - component: {fileID: -2132256286195611734}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GroundSection
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.37677693}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -322,7 +322,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.05, y: 1}
+  m_Size: {x: 1, y: 0.2464461}
   m_EdgeRadius: 0
 --- !u!50 &-4340011309599506843
 Rigidbody2D:

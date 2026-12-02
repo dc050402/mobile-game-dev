@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public float jumpForce = 10f;
     public float slideDuration = 0.8f;
     public float slideHeight = 0.5f;
+    public ParticleSystem landingDust;
 
     private Rigidbody2D rb;
     private BoxCollider2D box;
@@ -20,6 +21,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 startPosition;
     private Vector2 originalSize;
     private Animator animator;
+    private bool wasGrounded;
 
     void Start()
     {
@@ -32,6 +34,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+
+        CheckGrounded();
+
         if (Touchscreen.current != null)
         {
             if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
@@ -117,6 +122,31 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void CheckGrounded()
+    {
+        wasGrounded = isGrounded;
+
+        RaycastHit2D hit = Physics2D.Raycast(
+            box.bounds.center,
+            Vector2.down,
+            box.bounds.extents.y + 0.05f,
+            LayerMask.GetMask("Ground")
+        );
+
+        isGrounded = hit.collider != null;
+
+        if (isGrounded && !wasGrounded)
+        {
+            AudioManager.Instance.PlayLand();
+            animator.SetBool("IsJumping", false);
+
+            if (landingDust != null)
+            {
+                landingDust.Play();
+            }
+        }
+    }
+
     void Jump()
     {
         if (!isGrounded)
@@ -139,6 +169,8 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 
+        AudioManager.Instance.PlayJump();
+
         isGrounded = false;
         animator.SetBool("IsJumping", true);
     }
@@ -146,6 +178,9 @@ public class PlayerController : MonoBehaviour
     IEnumerator Slide()
     {
         isSliding = true;
+
+        AudioManager.Instance.PlaySlide();
+
         rb.linearVelocity = new Vector2(
             rb.linearVelocity.x,
             -5f
@@ -165,18 +200,17 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
-            animator.SetBool("IsJumping", false);
-        }
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            GameManager gm = FindFirstObjectByType<GameManager>();
+            CameraShake shake = Camera.main.GetComponent<CameraShake>();
 
-            if (gm != null)
-                gm.GameOver();
+            if (shake != null)
+                shake.Shake();
+
+            GameManager gm = FindFirstObjectByType<GameManager>();
+            if (gm != null) gm.GameOver();
         }
     }
+
 }
