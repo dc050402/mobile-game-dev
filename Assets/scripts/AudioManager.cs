@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
@@ -22,6 +22,11 @@ public class AudioManager : MonoBehaviour
     public AudioSource musicSource;
     public AudioClip backgroundMusic;
 
+    [Header("Music Slow Motion")]
+    public float normalPitch = 1f;
+    public float slowPitch = 0.7f;
+    public float pitchChangeSpeed = 2f;
+
     void Awake()
     {
         if (Instance == null)
@@ -35,11 +40,33 @@ public class AudioManager : MonoBehaviour
         }
 
         if (musicSource != null && backgroundMusic != null)
-{
-        musicSource.clip = backgroundMusic;
-        musicSource.loop = true;
-        musicSource.Play();
-}
+        {
+            musicSource.clip = backgroundMusic;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+    }
+
+    public void SetSlowMotionMusic(bool slowed)
+    {
+        StopAllCoroutines();
+        StartCoroutine(ChangeMusicPitch(slowed ? slowPitch : normalPitch));
+    }
+
+    IEnumerator ChangeMusicPitch(float targetPitch)
+    {
+        while (Mathf.Abs(musicSource.pitch - targetPitch) > 0.01f)
+        {
+            musicSource.pitch = Mathf.MoveTowards(
+                musicSource.pitch,
+                targetPitch,
+                pitchChangeSpeed * Time.unscaledDeltaTime
+            );
+
+            yield return null;
+        }
+
+        musicSource.pitch = targetPitch;
     }
 
     public void PlayJump()

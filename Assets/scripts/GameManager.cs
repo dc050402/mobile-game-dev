@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -58,6 +59,9 @@ public class GameManager : MonoBehaviour
         isZenModeActive = true;
         Time.timeScale = slowMotionScale;
 
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetSlowMotionMusic(true);
+
         float remainingTime = zenModeDuration;
         zenBarFill.fillAmount = 1f;
 
@@ -79,6 +83,9 @@ public class GameManager : MonoBehaviour
 
         if (!isPaused)
             Time.timeScale = 1f;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetSlowMotionMusic(false);
 
         isZenModeActive = false;
         UpdateEnergy();
@@ -229,6 +236,9 @@ public class GameManager : MonoBehaviour
         Time.timeScale = isZenModeActive
             ? slowMotionScale
             : 1f;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetSlowMotionMusic(isZenModeActive);
     }
 
     public void TogglePause()

@@ -6063,8 +6063,8 @@ MonoBehaviour:
   maxZenEnergy: 100
   barSmoothSpeed: 3
   zenBarFill: {fileID: 1170254056}
-  zenModeDuration: 5
-  slowMotionScale: 0.5
+  zenModeDuration: 8
+  slowMotionScale: 0.7
   currentGameSpeed: 5
   difficulty: 1
   difficultyIncrease: 0.00001
@@ -6409,8 +6409,11 @@ MonoBehaviour:
   goldCollectSound: {fileID: 8300000, guid: 290dfbc53956a75469e7027baf366ed3, type: 3}
   timeSlowButtonSound: {fileID: 8300000, guid: 98d2c957a23d92741bcc6cdb9d5bd88d, type: 3}
   menuClickSound: {fileID: 8300000, guid: 3ffd514f86072714c9fe9110a13a8d58, type: 3}
-  musicSource: {fileID: 0}
-  backgroundMusic: {fileID: 0}
+  musicSource: {fileID: 604911859}
+  backgroundMusic: {fileID: 8300000, guid: 17a06677a5a9c1b40acdd896475e0310, type: 3}
+  normalPitch: 1
+  slowPitch: 0.7
+  pitchChangeSpeed: 2
 --- !u!82 &604911857
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9343,7 +9346,7 @@ MonoBehaviour:
   lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
   minSpawnTime: 1
   maxSpawnTime: 2
-  sideDistance: 1.5
+  sideDistance: 2
   normalObstacleOffset: -0.3
   lowObstacleOffset: 0.5
 --- !u!4 &1454757750
