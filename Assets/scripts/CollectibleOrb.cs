@@ -7,6 +7,7 @@ public class CollectibleOrb : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            AudioManager.Instance.PlayOrbCollect();
             FindFirstObjectByType<GameManager>().AddScore(10);
             FindFirstObjectByType<GameManager>().AddZenEnergy(50);
             Destroy(gameObject);

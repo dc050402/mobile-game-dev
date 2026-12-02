@@ -13,9 +13,14 @@ public class AudioManager : MonoBehaviour
     public AudioClip slideSound;
     public AudioClip orbCollectSound;
     public AudioClip goldCollectSound;
+    public AudioClip timeSlowButtonSound;
 
     [Header("Menu Sounds")]
     public AudioClip menuClickSound;
+
+    [Header("Background Music")]
+    public AudioSource musicSource;
+    public AudioClip backgroundMusic;
 
     void Awake()
     {
@@ -28,6 +33,13 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        if (musicSource != null && backgroundMusic != null)
+{
+        musicSource.clip = backgroundMusic;
+        musicSource.loop = true;
+        musicSource.Play();
+}
     }
 
     public void PlayJump()
@@ -58,6 +70,11 @@ public class AudioManager : MonoBehaviour
     public void PlayMenuClick()
     {
         PlaySound(menuClickSound);
+    }
+
+    public void PlayTimeSlowClick()
+    {
+        PlaySound(timeSlowButtonSound);
     }
 
     void PlaySound(AudioClip clip)

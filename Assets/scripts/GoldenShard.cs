@@ -7,6 +7,7 @@ public class GoldenShard : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            AudioManager.Instance.PlayGoldCollect();
             GameManager gm = FindFirstObjectByType<GameManager>();
 
             if (gm != null)
