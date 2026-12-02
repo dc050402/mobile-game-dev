@@ -4362,7 +4362,7 @@ MonoBehaviour:
   minSpawnTime: 1
   maxSpawnTime: 1
   baseSpeed: 4
-  maxSpeed: 4
+  maxSpeed: 5
   groundCheckDistance: 3
   safeGroundWidth: 2
   normalObstacleOffset: -0.3

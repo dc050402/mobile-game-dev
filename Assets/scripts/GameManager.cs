@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
     public float slowMotionScale = 0.5f;
 
     public float difficulty = 1f;
-    public float difficultyIncrease = 0.05f;
+    public float difficultyIncrease = 0.005f;
     public float maxDifficulty = 1.5f;
 
     private bool isZenModeActive = false;
