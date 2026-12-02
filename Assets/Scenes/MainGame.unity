@@ -8745,51 +8745,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
   scrollSpeed: 0
---- !u!1 &1193902141
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1193902143}
-  - component: {fileID: 1193902142}
-  m_Layer: 0
-  m_Name: DeviceMetrics
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1193902142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1193902141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29e5edb044049bf4a835253bb2974581, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeviceMetrics
-  metricsText: {fileID: 382203836}
---- !u!4 &1193902143
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1193902141}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 436.4425, y: 1512.6127, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1321540067
 GameObject:
   m_ObjectHideFlags: 0
@@ -9439,6 +9394,7 @@ MonoBehaviour:
   minSpawnTime: 1.5
   maxSpawnTime: 2.5
   sideDistance: 3.5
+  gapClearance: 2
   normalObstacleOffset: -0.3
   lowObstacleOffset: 0.5
 --- !u!4 &1454757750
@@ -10480,5 +10436,4 @@ SceneRoots:
   - {fileID: 718829309}
   - {fileID: 741778957}
   - {fileID: 138839870}
-  - {fileID: 1193902143}
   - {fileID: 604911858}
