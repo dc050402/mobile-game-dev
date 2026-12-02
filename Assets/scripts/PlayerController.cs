@@ -68,7 +68,14 @@ public class PlayerController : MonoBehaviour
         }
 
         if (transform.position.y < -6f)
-            FindFirstObjectByType<GameManager>().GameOver();
+        {
+            GameManager gm = FindFirstObjectByType<GameManager>();
+
+            if (gm != null)
+            {
+                gm.GameOver();
+            }
+        }
     }
 
     bool IsTouchOverUI(Vector2 position)
@@ -94,12 +101,13 @@ public class PlayerController : MonoBehaviour
         return false;
     }
 
+
     void CheckSwipe(Vector2 endPosition)
     {
-        float difference = endPosition.y - startPosition.y;
-
         if (!isGrounded)
             return;
+
+        float difference = endPosition.y - startPosition.y;
 
         if (Mathf.Abs(difference) < 80 || difference > 0)
         {
@@ -124,13 +132,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+
     void Jump()
     {
+        if (!isGrounded || isSliding)
+            return;
+
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
         isGrounded = false;
         animator.SetBool("IsJumping", true);
     }
+
+
 
     IEnumerator Slide()
     {

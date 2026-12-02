@@ -6,14 +6,14 @@ public class ObstacleSpawner : MonoBehaviour
     public GameObject obstaclePrefab;
     public GameObject lowObstaclePrefab;
 
-    public float minSpawnTime = 2f;
-    public float maxSpawnTime = 4f;
+    public float minSpawnTime = 1f;
+    public float maxSpawnTime = 2f;
 
     public float baseSpeed = 5f;
     public float maxSpeed = 7f;
 
     public float groundCheckDistance = 2f;
-    public float safeGroundWidth = 6f;
+    public float safeGroundWidth = 2f;
 
     public float normalObstacleOffset = -0.3f;
     public float lowObstacleOffset = 0.5f;
@@ -28,13 +28,21 @@ public class ObstacleSpawner : MonoBehaviour
 
     void Update()
     {
+        Debug.Log("Obstacle Spawner is running");
         timer += Time.deltaTime;
 
         if (timer >= nextSpawnTime)
         {
+            Debug.Log("Spawn timer reached");
+
             if (HasSafeGround())
             {
+                Debug.Log("Safe ground detected");
                 SpawnObstacle();
+            }
+            else
+            {
+                Debug.Log("Safe ground check FAILED");
             }
 
             timer = 0f;

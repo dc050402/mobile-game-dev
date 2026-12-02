@@ -286,10 +286,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundGenerator
   groundPrefab: {fileID: 7139279985381653072, guid: 352bd0d92bda963478002040417667aa, type: 3}
-  scrollSpeed: 5
-  groundWidth: 1
+  scrollSpeed: 4
+  groundWidth: 0.95
   groundHeight: -2.5
-  groundOverlap: 0.02
+  groundOverlap: 0.6
   smallGap: 1
   mediumGap: 1.3
   largeGap: 1.6
@@ -303,7 +303,7 @@ Transform:
   m_GameObject: {fileID: 138839868}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.15104, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -571,6 +571,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -621,7 +622,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 5.5555553
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -696,6 +697,30 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
+  m_ComponentVersion: 1
+  m_AssetsPPU: 72
+  m_RefResolutionX: 320
+  m_RefResolutionY: 180
+  m_CropFrame: 0
+  m_GridSnapping: 0
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
 --- !u!1 &351721995
 GameObject:
   m_ObjectHideFlags: 0
@@ -4285,9 +4310,9 @@ MonoBehaviour:
   minSpawnTime: 2
   maxSpawnTime: 4
   minDistanceFromObstacle: 20
-  minSpawnHeight: -2
+  minSpawnHeight: -1.7
   maxSpawnHeight: -0.8
-  scrollSpeed: 5
+  scrollSpeed: 4
 --- !u!4 &1431616778
 Transform:
   m_ObjectHideFlags: 0
@@ -4335,11 +4360,11 @@ MonoBehaviour:
   obstaclePrefab: {fileID: 6312834673292892588, guid: cd5a9a4db8f1cc749bd29dc0351830bd, type: 3}
   lowObstaclePrefab: {fileID: 6929385460531131284, guid: 33f3221113c70d04f8ec184ab3ed49f7, type: 3}
   minSpawnTime: 1
-  maxSpawnTime: 3
-  baseSpeed: 5
-  maxSpeed: 5
-  groundCheckDistance: 5
-  safeGroundWidth: 4
+  maxSpawnTime: 1
+  baseSpeed: 4
+  maxSpeed: 4
+  groundCheckDistance: 3
+  safeGroundWidth: 2
   normalObstacleOffset: -0.3
   lowObstacleOffset: 0.5
 --- !u!4 &1454757750
