@@ -91,6 +91,20 @@ public class GameManager : MonoBehaviour
 
         isZenModeActive = false;
         UpdateEnergy();
+        UpdateZenButtonVisibility();
+    }
+
+    void UpdateZenButtonVisibility()
+    {
+        if (zenModeButton != null)
+        {
+            zenModeButton.SetActive(
+                !isGameOver &&
+                !isPaused &&
+                zenEnergy >= maxZenEnergy &&
+                !isZenModeActive
+            );
+        }
     }
 
     public void ActivateZenMode()
@@ -116,6 +130,7 @@ public class GameManager : MonoBehaviour
         isGameOver = false;
         isPaused = false;
 
+        UpdateZenButtonVisibility();
         UpdateScore();
         UpdateEnergy();
         highScore = PlayerPrefs.GetInt("HighScore", 0);
@@ -194,6 +209,7 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         isGameOver = true;
+        UpdateZenButtonVisibility();
 
         if (AudioManager.Instance != null)
         AudioManager.Instance.SetSlowMotionMusic(false);
@@ -236,6 +252,7 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         isPaused = true;
+        UpdateZenButtonVisibility();
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
     }
@@ -243,6 +260,7 @@ public class GameManager : MonoBehaviour
     public void ResumeGame()
     {
         isPaused = false;
+        UpdateZenButtonVisibility();
         pausePanel.SetActive(false);
 
         Time.timeScale = isZenModeActive

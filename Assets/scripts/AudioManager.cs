@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections;
 
@@ -27,30 +28,49 @@ public class AudioManager : MonoBehaviour
     public float slowPitch = 0.7f;
     public float pitchChangeSpeed = 2f;
 
+    private Coroutine pitchCoroutine;
+
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
 
         if (musicSource != null && backgroundMusic != null)
         {
             musicSource.clip = backgroundMusic;
             musicSource.loop = true;
+            musicSource.playOnAwake = false;
+            musicSource.volume = 0.5f;
+            musicSource.mute = false;
+            musicSource.pitch = 1f;
+
             musicSource.Play();
+
+            Debug.Log("MUSIC TEST: " + musicSource.isPlaying);
+        }
+        else
+        {
+            Debug.LogError("MUSIC TEST FAILED: Missing AudioSource or music clip!");
+        }
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 
     public void SetSlowMotionMusic(bool slowed)
     {
-        StopAllCoroutines();
-        StartCoroutine(ChangeMusicPitch(slowed ? slowPitch : normalPitch));
+        if (musicSource == null) return;
+
+        if (pitchCoroutine != null)
+            StopCoroutine(pitchCoroutine);
+
+        pitchCoroutine = StartCoroutine(
+            ChangeMusicPitch(slowed ? slowPitch : normalPitch)
+        );
     }
 
     IEnumerator ChangeMusicPitch(float targetPitch)
@@ -67,48 +87,20 @@ public class AudioManager : MonoBehaviour
         }
 
         musicSource.pitch = targetPitch;
+        pitchCoroutine = null;
     }
 
-    public void PlayJump()
-    {
-        PlaySound(jumpSound);
-    }
-
-    public void PlayLand()
-    {
-        PlaySound(landSound);
-    }
-
-    public void PlaySlide()
-    {
-        PlaySound(slideSound);
-    }
-
-    public void PlayGoldCollect()
-    {
-        PlaySound(goldCollectSound);
-    }
-
-    public void PlayOrbCollect()
-    {
-        PlaySound(orbCollectSound);
-    }
-
-    public void PlayMenuClick()
-    {
-        PlaySound(menuClickSound);
-    }
-
-    public void PlayTimeSlowClick()
-    {
-        PlaySound(timeSlowButtonSound);
-    }
+    public void PlayJump() { PlaySound(jumpSound); }
+    public void PlayLand() { PlaySound(landSound); }
+    public void PlaySlide() { PlaySound(slideSound); }
+    public void PlayGoldCollect() { PlaySound(goldCollectSound); }
+    public void PlayOrbCollect() { PlaySound(orbCollectSound); }
+    public void PlayMenuClick() { PlaySound(menuClickSound); }
+    public void PlayTimeSlowClick() { PlaySound(timeSlowButtonSound); }
 
     void PlaySound(AudioClip clip)
     {
         if (clip != null && sfxSource != null)
-        {
             sfxSource.PlayOneShot(clip);
-        }
     }
 }
