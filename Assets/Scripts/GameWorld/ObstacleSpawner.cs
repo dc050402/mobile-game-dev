@@ -13,7 +13,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float gapClearance = 2f;
 
     public float normalObstacleOffset = -0.3f;
-    public float lowObstacleOffset = 0.5f;
+    public float lowObstacleOffset = 1.2f;
 
     private float timer;
     private float nextSpawnTime;

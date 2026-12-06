@@ -9258,7 +9258,7 @@ MonoBehaviour:
   sideDistance: 3.5
   gapClearance: 2
   normalObstacleOffset: -0.3
-  lowObstacleOffset: 0.5
+  lowObstacleOffset: 0.9
 --- !u!4 &1454757750
 Transform:
   m_ObjectHideFlags: 0
