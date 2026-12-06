@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 originalSize;
     private Animator animator;
     private bool wasGrounded;
+    private bool ignoreInputUntilReleased = false;
 
     void Start()
     {
@@ -32,8 +33,33 @@ public class PlayerController : MonoBehaviour
         originalSize = box.size;
     }
 
+
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            ignoreInputUntilReleased = true;
+            touchStartedOnUI = false;
+            return;
+        }
+
+        if (ignoreInputUntilReleased)
+        {
+            bool touchHeld = Touchscreen.current != null &&
+                Touchscreen.current.primaryTouch.press.isPressed;
+
+            bool mouseHeld = Mouse.current != null &&
+                Mouse.current.leftButton.isPressed;
+
+            bool jumpHeld = Keyboard.current != null &&
+                Keyboard.current.spaceKey.isPressed;
+
+            if (touchHeld || mouseHeld || jumpHeld)
+                return;
+
+            ignoreInputUntilReleased = false;
+            return;
+        }
 
         CheckGrounded();
 
@@ -48,15 +74,12 @@ public class PlayerController : MonoBehaviour
             if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
             {
                 if (!touchStartedOnUI)
-                {
                     CheckSwipe(Touchscreen.current.primaryTouch.position.ReadValue());
-                }
 
                 touchStartedOnUI = false;
             }
         }
 
-        // Mouse input for Unity Editor
         if (Mouse.current != null)
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -66,7 +89,6 @@ public class PlayerController : MonoBehaviour
                 CheckSwipe(Mouse.current.position.ReadValue());
         }
 
-        // Keyboard jump, including while sliding
         if (Keyboard.current != null &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
@@ -81,6 +103,7 @@ public class PlayerController : MonoBehaviour
                 gm.GameOver();
         }
     }
+
 
     bool IsTouchOverUI(Vector2 position)
     {
@@ -189,7 +212,7 @@ public class PlayerController : MonoBehaviour
 
         box.size = new Vector2(originalSize.x, slideHeight);
 
-        yield return new WaitForSeconds(slideDuration);
+        yield return new WaitForSecondsRealtime(slideDuration);
 
         box.size = originalSize;
         isSliding = false;
